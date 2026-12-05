@@ -9,7 +9,7 @@ const PROFILE_PHOTO_SIZE_PX = 120
 
 export default function HeroContent(): ReactElement {
   return (
-    <div className="relative z-10 animate-rise px-6 pt-24 pb-[20vh] text-white transition-colors duration-1000 motion-reduce:transition-none day:text-ink">
+    <div className="relative z-10 animate-rise px-6 pt-24 pb-[20vh] text-white transition-colors duration-1000 motion-reduce:animate-none motion-reduce:transition-none day:text-ink">
       <img
         src={PROFILE_PHOTO_SRC}
         alt="Foto de Matheus Posada"
@@ -25,7 +25,7 @@ export default function HeroContent(): ReactElement {
         </span>
       </h1>
       <p className="mt-4 mb-6 text-[13px] tracking-[.14em] text-white/70 uppercase day:text-ink/70">
-        Desenvolvimento Full Stack · Java &amp; React
+        Desenvolvimento Full Stack · <span className="whitespace-nowrap">Java &amp; React</span>
       </p>
       <div className="flex flex-wrap justify-center gap-3.5">
         <ButtonLink href={`#${SECTION_IDS.projects}`} variant="sky">

@@ -9,7 +9,7 @@ interface CelestialBodyProps {
 const POSITION_CLASSES =
   'pointer-events-none absolute top-[12%] right-[8%] aspect-square w-[clamp(90px,14vw,170px)] md:right-[12%]'
 const RISE_AND_SET_CLASSES =
-  'animate-celestial size-full rounded-full transition-transform duration-[1400ms] ease-in-out motion-reduce:transition-none'
+  'animate-celestial size-full rounded-full transition-transform duration-[1400ms] ease-in-out motion-reduce:animate-none motion-reduce:transition-none'
 
 export default function CelestialBody({
   translateY,

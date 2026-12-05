@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import type { ForestConfig } from '../utils/forestPath'
 import { getParallaxOffset } from '../utils/parallax'
 import CelestialBody from './CelestialBody'
@@ -49,7 +50,9 @@ const FOREST_LAYERS: ForestLayer[] = [
 ]
 
 export default function HeroBackground({ scrollY }: HeroBackgroundProps): ReactElement {
-  const celestialOffset = getParallaxOffset(scrollY, CELESTIAL_SPEED_DIVISOR)
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const parallaxScrollY = prefersReducedMotion ? 0 : scrollY
+  const celestialOffset = getParallaxOffset(parallaxScrollY, CELESTIAL_SPEED_DIVISOR)
 
   return (
     <>
@@ -57,7 +60,7 @@ export default function HeroBackground({ scrollY }: HeroBackgroundProps): ReactE
         nightClassName={NIGHT_SKY_CLASSES}
         dayClassName={DAY_SKY_CLASSES}
         cloudSeed={CLOUD_SEED}
-        cloudsTranslateY={getParallaxOffset(scrollY, CLOUDS_SPEED_DIVISOR)}
+        cloudsTranslateY={getParallaxOffset(parallaxScrollY, CLOUDS_SPEED_DIVISOR)}
       >
         <CelestialBody
           translateY={celestialOffset}
@@ -77,7 +80,7 @@ export default function HeroBackground({ scrollY }: HeroBackgroundProps): ReactE
           config={config}
           fillClassName={`${fillClassName} ${FOREST_COLOR_CLASSES}`}
           className={heightClassName}
-          translateY={-getParallaxOffset(scrollY, speedDivisor)}
+          translateY={-getParallaxOffset(parallaxScrollY, speedDivisor)}
         />
       ))}
     </>
