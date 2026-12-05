@@ -33,7 +33,7 @@ export default function Clouds({ seed, translateY = 0, className = '' }: CloudsP
         <svg
           key={cloud.path}
           viewBox={CLOUD_VIEW_BOX}
-          className="animate-drift absolute fill-white motion-reduce:animate-none"
+          className="absolute animate-drift fill-white motion-reduce:animate-none"
           style={getCloudStyle(cloud)}
         >
           <path d={cloud.path} />

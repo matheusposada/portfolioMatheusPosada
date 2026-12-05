@@ -8,7 +8,7 @@ const PROFILE_PHOTO_SRC = '/imagens/matheus.webp'
 
 export default function HeroContent(): ReactElement {
   return (
-    <div className="animate-rise relative z-10 px-6 pt-24 pb-[20vh] text-white transition-colors duration-1000 day:text-ink motion-reduce:transition-none">
+    <div className="relative z-10 animate-rise px-6 pt-24 pb-[20vh] text-white transition-colors duration-1000 motion-reduce:transition-none day:text-ink">
       <img
         src={PROFILE_PHOTO_SRC}
         alt="Foto de Matheus Posada"

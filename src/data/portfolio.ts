@@ -117,7 +117,8 @@ export const projects: Project[] = [
   {
     title: 'Dashboard de Vendas',
     tag: 'Python · Streamlit',
-    description: 'Dashboard interativo de vendas e lucratividade de um restaurante, com KPIs, gráficos e filtros dinâmicos.',
+    description:
+      'Dashboard interativo de vendas e lucratividade de um restaurante, com KPIs, gráficos e filtros dinâmicos.',
     links: [
       { kind: 'site', href: 'https://dashboard-restaurante.streamlit.app/' },
       { kind: 'github', href: 'https://github.com/matheusposada/dashboard-restaurante' },

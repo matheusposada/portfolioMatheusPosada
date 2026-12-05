@@ -11,7 +11,11 @@ const POSITION_CLASSES =
 const RISE_AND_SET_CLASSES =
   'animate-celestial size-full rounded-full transition-transform duration-[1400ms] ease-in-out motion-reduce:transition-none'
 
-export default function CelestialBody({ translateY, bodyClassName, visibilityClassName }: CelestialBodyProps): ReactElement {
+export default function CelestialBody({
+  translateY,
+  bodyClassName,
+  visibilityClassName,
+}: CelestialBodyProps): ReactElement {
   return (
     // Duas camadas porque o parallax (inline) e o nascer/pôr (classe) usam transform e um sobrescreveria o outro
     <div aria-hidden="true" className={POSITION_CLASSES} style={{ transform: `translateY(${translateY}px)` }}>

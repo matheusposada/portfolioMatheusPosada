@@ -59,8 +59,16 @@ export default function HeroBackground({ scrollY }: HeroBackgroundProps): ReactE
         cloudSeed={CLOUD_SEED}
         cloudsTranslateY={getParallaxOffset(scrollY, CLOUDS_SPEED_DIVISOR)}
       >
-        <CelestialBody translateY={celestialOffset} bodyClassName={MOON_CLASSES} visibilityClassName={MOON_VISIBILITY_CLASSES} />
-        <CelestialBody translateY={celestialOffset} bodyClassName={SUN_CLASSES} visibilityClassName={SUN_VISIBILITY_CLASSES} />
+        <CelestialBody
+          translateY={celestialOffset}
+          bodyClassName={MOON_CLASSES}
+          visibilityClassName={MOON_VISIBILITY_CLASSES}
+        />
+        <CelestialBody
+          translateY={celestialOffset}
+          bodyClassName={SUN_CLASSES}
+          visibilityClassName={SUN_VISIBILITY_CLASSES}
+        />
       </SkyLayers>
 
       {FOREST_LAYERS.map(({ id, config, fillClassName, heightClassName, speedDivisor }) => (

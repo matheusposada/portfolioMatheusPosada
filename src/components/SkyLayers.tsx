@@ -21,12 +21,19 @@ export default function SkyLayers({
   return (
     <>
       <div aria-hidden="true" className={`absolute inset-0 ${nightClassName}`} />
-      <div aria-hidden="true" className={`absolute inset-0 opacity-0 day:opacity-100 ${dayClassName} ${THEME_FADE_CLASSES}`} />
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 opacity-0 day:opacity-100 ${dayClassName} ${THEME_FADE_CLASSES}`}
+      />
       <div aria-hidden="true" className={`absolute inset-0 day:opacity-0 ${THEME_FADE_CLASSES}`}>
-        <div className="bg-stars animate-fade absolute inset-0" />
+        <div className="absolute inset-0 animate-fade bg-stars" />
       </div>
       {children}
-      <Clouds seed={cloudSeed} translateY={cloudsTranslateY} className={`opacity-0 day:opacity-100 ${THEME_FADE_CLASSES}`} />
+      <Clouds
+        seed={cloudSeed}
+        translateY={cloudsTranslateY}
+        className={`opacity-0 day:opacity-100 ${THEME_FADE_CLASSES}`}
+      />
     </>
   )
 }

@@ -36,7 +36,10 @@ export default function EmailButton({ email }: EmailButtonProps): ReactElement {
         <BsEnvelope /> {isEmailVisible ? 'ocultar e-mail' : 'mostrar e-mail'}
       </button>
       <p id={emailElementId} hidden={!isEmailVisible} className="text-lg">
-        <a href={`mailto:${email}`} className="border-b border-gold/50 transition hover:text-gold day:border-gold-day/50 day:hover:text-gold-day">
+        <a
+          href={`mailto:${email}`}
+          className="border-b border-gold/50 transition hover:text-gold day:border-gold-day/50 day:hover:text-gold-day"
+        >
           {email}
         </a>
       </p>

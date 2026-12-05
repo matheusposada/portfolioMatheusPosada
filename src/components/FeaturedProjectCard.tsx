@@ -24,7 +24,7 @@ export default function FeaturedProjectCard({ project }: FeaturedProjectCardProp
     >
       <div
         aria-hidden="true"
-        className="mx-auto grid size-36 place-items-center rounded-full bg-moon text-6xl shadow-[0_0_60px_rgba(240,192,96,.35)] md:size-44"
+        className="mx-auto grid size-36 place-items-center rounded-full text-6xl shadow-[0_0_60px_rgba(240,192,96,.35)] bg-moon md:size-44"
       >
         {icon}
       </div>

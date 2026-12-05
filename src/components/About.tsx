@@ -22,7 +22,7 @@ export default function About(): ReactElement {
 
         <div className="grid gap-5 md:grid-cols-[1.3fr_1fr]">
           <Reveal className="h-full">
-            <Card className="h-full space-y-3.5 text-[15px] text-justify text-muted">
+            <Card className="h-full space-y-3.5 text-justify text-[15px] text-muted">
               {aboutParagraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

@@ -9,7 +9,10 @@ import SectionTitle from './SectionTitle'
 
 export default function Projects(): ReactElement {
   return (
-    <section id={SECTION_IDS.projects} className="relative z-20 -mt-[8vw] bg-linear-to-bl from-[#efeee8] to-paper pt-[4vw]">
+    <section
+      id={SECTION_IDS.projects}
+      className="relative z-20 -mt-[8vw] bg-linear-to-bl from-[#efeee8] to-paper pt-[4vw]"
+    >
       <SectionContainer className="pt-32 pb-36 md:pt-36">
         <SectionTitle label="O que construí" title="Projetos" />
 
