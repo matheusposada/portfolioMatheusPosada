@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant day (&:where([data-theme=day], [data-theme=day] *));
+
 @theme {
   --color-night: #0b0f1f;
   --color-dusk: #261b4d;
@@ -12,15 +14,25 @@
   --color-ink: #1c2030;
   --color-muted: #5c6275;
 
+  /* Tema dia: céu claro o bastante para o texto ink manter contraste */
+  --color-sky-day: #5aa6e0;
+  --color-horizon-day: #d6eef9;
+  --color-forest-far-day: #7fa58c;
+  --color-forest-near-day: #2f5a40;
+  /* Dourado do dia: gold-ink some sobre o azul (1,2:1); este mantém 4,5:1 no meio do céu */
+  --color-gold-day: #7a4a00;
+
   --font-sans: "Inter", sans-serif;
   --font-display: "Playfair Display", serif;
 
   --animate-rise: rise 1.2s 0.5s both;
-  --animate-moon: moon 1.6s 0.3s both;
+  --animate-celestial: celestial 1.6s 0.3s both;
   --animate-fade: fade 2s both;
+  --animate-drift: drift 30s ease-in-out infinite alternate;
   @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
-  @keyframes moon { from { opacity: 0; margin-top: 80px; } }
+  @keyframes celestial { from { opacity: 0; margin-top: 80px; } }
   @keyframes fade { from { opacity: 0; } }
+  @keyframes drift { to { transform: translateX(4vw); } }
 }
 
 html { scroll-behavior: smooth; }
@@ -28,6 +40,9 @@ body { @apply bg-night font-sans text-ink overflow-x-hidden; }
 
 @utility bg-moon {
   background: radial-gradient(circle at 35% 35%, #fff4cf, var(--color-gold) 70%);
+}
+@utility bg-sun {
+  background: radial-gradient(circle at 50% 50%, #fffbe8, #ffd766 45%, #f5a524 80%);
 }
 @utility bg-stars {
   background-size: 500px 500px;

@@ -8,7 +8,7 @@ const PROFILE_PHOTO_SRC = '/imagens/matheus.webp'
 
 export default function HeroContent(): ReactElement {
   return (
-    <div className="animate-rise relative z-10 px-6 pt-24 pb-[20vh] text-white">
+    <div className="animate-rise relative z-10 px-6 pt-24 pb-[20vh] text-white transition-colors duration-1000 day:text-ink motion-reduce:transition-none">
       <img
         src={PROFILE_PHOTO_SRC}
         alt="Foto de Matheus Posada"
@@ -18,14 +18,14 @@ export default function HeroContent(): ReactElement {
         <span className="block">Eu construo</span>
         <span className="block md:ml-[.6em]">sistemas com</span>
         <span className="block">
-          Java <span className="text-gold">&amp;</span> React.
+          Java <span className="text-gold day:text-gold-day">&amp;</span> React.
         </span>
       </h1>
-      <p className="mt-4 mb-6 text-[13px] tracking-[.14em] text-white/70 uppercase">
+      <p className="mt-4 mb-6 text-[13px] tracking-[.14em] text-white/70 uppercase day:text-ink/70">
         Desenvolvimento Full Stack · Java &amp; React
       </p>
       <div className="flex flex-wrap justify-center gap-3.5">
-        <ButtonLink href={`#${SECTION_IDS.projects}`} variant="outline">
+        <ButtonLink href={`#${SECTION_IDS.projects}`} variant="sky">
           meus projetos
         </ButtonLink>
         <ButtonLink href={contactInfo.resumePath} variant="solid" isDownload>
