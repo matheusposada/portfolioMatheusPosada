@@ -16,7 +16,7 @@ Site pessoal de Matheus Posada, desenvolvedor full stack com Java (Spring Boot) 
 
 - **Cena gerada por código.** A floresta e as nuvens são paths SVG montados por funções puras a partir de um gerador pseudoaleatório com semente: a mesma semente produz sempre a mesma cena, e nenhuma imagem é baixada.
 - **Tema dia e noite.** Ao trocar, a lua se põe atrás da floresta e o sol nasce. A escolha fica salva e é aplicada por um script no `<head>` antes de o React carregar, então a página nunca abre no tema errado.
-- **Acessibilidade verificada.** O contraste dos textos foi medido nos dois temas (critério AA da WCAG). Os controles têm `aria-label`, `aria-expanded` e foco visível, o menu fechado fica `inert`, e a troca de tema, o movimento das nuvens e a rolagem suave respeitam `prefers-reduced-motion`.
+- **Acessibilidade verificada.** O contraste dos textos foi medido nos dois temas (critério AA da WCAG). Os controles têm `aria-label`, `aria-expanded` e foco visível, o menu fechado fica `inert`, e todo deslocamento (animação de entrada, parallax, troca de tema, nuvens e rolagem suave) é desligado para quem ativa `prefers-reduced-motion`.
 - **Desempenho.** Lighthouse com 98 de desempenho no celular e 100 no desktop, e 100 em acessibilidade, boas práticas e SEO. As fontes são servidas pelo próprio site, sem requisições a terceiros.
 - **Conteúdo separado da interface.** Textos, habilidades e projetos ficam em um único arquivo tipado. Adicionar um projeto não exige alterar nenhum componente.
 
