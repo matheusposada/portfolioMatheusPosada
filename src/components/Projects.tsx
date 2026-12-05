@@ -2,7 +2,7 @@ import type { ReactElement } from 'react'
 import { SECTION_IDS } from '../constants/sectionIds'
 import { featuredProject, projects } from '../data/portfolio'
 import FeaturedProjectCard from './FeaturedProjectCard'
-import ProjectCard from './ProjectCard'
+import ProjectGrid from './ProjectGrid'
 import Reveal from './Reveal'
 import SectionContainer from './SectionContainer'
 import SectionTitle from './SectionTitle'
@@ -18,13 +18,7 @@ export default function Projects(): ReactElement {
         </Reveal>
 
         <Reveal>
-          <ul className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5">
-            {projects.map((project) => (
-              <li key={project.title}>
-                <ProjectCard project={project} />
-              </li>
-            ))}
-          </ul>
+          <ProjectGrid projects={projects} />
         </Reveal>
       </SectionContainer>
     </section>

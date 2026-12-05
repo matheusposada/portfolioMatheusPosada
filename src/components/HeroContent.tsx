@@ -15,14 +15,14 @@ export default function HeroContent(): ReactElement {
         className="mx-auto mb-5 h-30 w-30 rounded-full border-2 border-gold object-cover shadow-[0_0_40px_rgba(240,192,96,.3)]"
       />
       <h1 className="font-display text-[clamp(40px,7vw,76px)] leading-[1.1] font-medium italic">
-        <span className="block">Eu crio com</span>
-        <span className="block md:ml-[.6em]">dados, web</span>
+        <span className="block">Eu construo</span>
+        <span className="block md:ml-[.6em]">sistemas com</span>
         <span className="block">
-          <span className="text-gold">&amp;</span> código.
+          Java <span className="text-gold">&amp;</span> React.
         </span>
       </h1>
       <p className="mt-4 mb-6 text-[13px] tracking-[.14em] text-white/70 uppercase">
-        Desenvolvimento Web &amp; Análise de Dados
+        Desenvolvimento Full Stack · Java &amp; React
       </p>
       <div className="flex flex-wrap justify-center gap-3.5">
         <ButtonLink href={`#${SECTION_IDS.projects}`} variant="outline">

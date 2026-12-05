@@ -20,20 +20,20 @@ export interface SkillGroup {
 
 export type LinkKind = 'github' | 'site' | 'play'
 
+export interface ProjectLink {
+  kind: LinkKind
+  href: string
+}
+
 export interface Project {
   title: string
   tag: string
   description: string
-  href: string
-  kind: LinkKind
+  links: ProjectLink[]
 }
 
-export interface FeaturedProject {
-  title: string
-  technologies: string
-  description: string
-  demoUrl: string
-  repositoryUrl: string
+export interface FeaturedProject extends Project {
+  icon: string
 }
 
 export interface SocialLink {
@@ -57,67 +57,107 @@ export const navItems: NavItem[] = [
   { id: SECTION_IDS.contact, label: 'Contato' },
 ]
 
-export const stats: Stat[] = [
-  { value: '7', suffix: '+', label: 'Anos de experiência' },
-  { value: '5', suffix: '+', label: 'Projetos' },
-  { value: '8', suffix: '+', label: 'Tecnologias' },
-  { value: '3', label: 'Idiomas' },
-]
-
 export const aboutParagraphs: string[] = [
   'Sou desenvolvedor em formação com trajetória profissional diversificada. Antes de ingressar na área de tecnologia, atuei em RH e faturamento hospitalar, na gestão de restaurante e atualmente no setor financeiro de um laboratório farmacêutico.',
-  'Essas experiências me deram visão analítica, capacidade organizacional e habilidade para resolver problemas complexos em ambientes de alta demanda — competências que levo diretamente para o desenvolvimento de software e análise de dados.',
-  'Curso Análise e Desenvolvimento de Sistemas no IFSC e tenho foco crescente em dados e Business Intelligence, unindo experiência prática com ferramentas modernas de análise e visualização.',
+  'Essas experiências me deram visão analítica, organização e facilidade para resolver problemas em ambientes de alta demanda, competências que levo diretamente para o desenvolvimento de software.',
+  'Curso Análise e Desenvolvimento de Sistemas no IFSC e estou me especializando em desenvolvimento full stack: APIs REST com Java e Spring Boot no back-end, interfaces com React e TypeScript no front-end e bancos de dados relacionais bem modelados.',
 ]
 
 export const skillGroups: SkillGroup[] = [
-  { title: 'Dados & BI', items: ['Python', 'Pandas', 'Streamlit', 'Plotly'], isHighlighted: true },
-  { title: 'Web', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'] },
-  { title: 'Outros', items: ['Java', 'Git', 'GitHub'] },
+  { title: 'Back-end', items: ['Java', 'Spring Boot', 'APIs REST', 'Gson'], isHighlighted: true },
+  {
+    title: 'Front-end',
+    items: ['React', 'TypeScript', 'JavaScript', 'HTML & CSS', 'Tailwind CSS', 'React Router', 'Vite'],
+    isHighlighted: true,
+  },
+  { title: 'Banco de dados', items: ['SQL', 'SQLite', 'Modelagem relacional'] },
+  { title: 'Ferramentas', items: ['Git & GitHub', 'Maven', 'Gradle', 'IntelliJ IDEA', 'Vercel', 'SheetJS'] },
 ]
 
 export const featuredProject: FeaturedProject = {
-  title: 'Dashboard de Vendas & BI',
-  technologies: 'Python · Pandas · Plotly · Streamlit · ETL',
+  title: 'Que Time É Esse?',
+  icon: '⚽',
+  tag: 'React · TypeScript · Tailwind CSS · React Router',
   description:
-    'Dashboard interativo de análise de vendas e lucratividade para restaurante, com KPIs em tempo real, gráficos interativos e filtros dinâmicos. Desenvolvido com Python, Pandas e Plotly — disponível ao vivo.',
-  demoUrl: 'https://dashboard-restaurante.streamlit.app/',
-  repositoryUrl: 'https://github.com/matheusposada/dashboard-restaurante',
+    'Jogo web de adivinhação de times de futebol: dicas reveladas aos poucos, pontuação, vidas e histórico de partidas, com dados da API TheSportsDB.',
+  links: [],
 }
 
 export const projects: Project[] = [
   {
+    title: 'Escolha Meu Filme',
+    tag: 'Java · Spring Boot',
+    description:
+      'Aplicação web que recomenda um filme aleatório da categoria escolhida, usando uma API REST própria em Spring Boot integrada à API do TMDB.',
+    links: [{ kind: 'github', href: 'https://github.com/matheusposada/EscolhaMeuFilme-Web' }],
+  },
+  {
+    title: 'Automação de Conferências Financeiras',
+    tag: 'JavaScript · SheetJS',
+    description: 'Conciliação financeira automática entre pedidos, vendas e extratos bancários, direto no navegador.',
+    links: [{ kind: 'github', href: 'https://github.com/matheusposada/automacao-conferencias-financeiras' }],
+  },
+  {
+    title: 'Seu Vizin: Banco de Dados',
+    tag: 'SQL · SQLite',
+    description:
+      'Banco de dados relacional de um app para avaliar bairros e encontrar imóveis, com modelagem completa, normalização, views, índices e consultas que respondem perguntas de negócio.',
+    links: [{ kind: 'github', href: 'https://github.com/matheusposada/Banco-De-Dados-Seu-Vizin' }],
+  },
+  {
+    title: 'Espaço entre Palavras',
+    tag: 'HTML · CSS',
+    description:
+      'Site institucional responsivo para uma psicanalista, com foco em apresentação e agendamento de atendimentos.',
+    links: [
+      { kind: 'site', href: 'https://espacoentrepalavras.com.br/' },
+      { kind: 'github', href: 'https://github.com/matheusposada/EspacoEntrePalavras' },
+    ],
+  },
+  {
+    title: 'Dashboard de Vendas',
+    tag: 'Python · Streamlit',
+    description: 'Dashboard interativo de vendas e lucratividade de um restaurante, com KPIs, gráficos e filtros dinâmicos.',
+    links: [
+      { kind: 'site', href: 'https://dashboard-restaurante.streamlit.app/' },
+      { kind: 'github', href: 'https://github.com/matheusposada/dashboard-restaurante' },
+    ],
+  },
+  {
     title: 'Jogo da Memória',
     tag: 'JavaScript',
     description: 'Jogo da memória com temática do Corinthians, em JavaScript puro.',
-    href: '/memoria.html',
-    kind: 'play',
+    links: [{ kind: 'play', href: '/memoria.html' }],
   },
   {
     title: 'Batalha Naval',
     tag: 'Java',
     description: 'Jogo em Java com interface de console aplicando OOP e estruturas de dados.',
-    href: 'https://github.com/matheusposada/batalhaNaval',
-    kind: 'github',
+    links: [{ kind: 'github', href: 'https://github.com/matheusposada/batalhaNaval' }],
   },
   {
     title: 'Robocode',
     tag: 'Java',
     description: 'Agentes autônomos com estratégias de movimentação e tomada de decisão.',
-    href: 'https://github.com/matheusposada/robocode',
-    kind: 'github',
+    links: [{ kind: 'github', href: 'https://github.com/matheusposada/robocode' }],
   },
   {
     title: 'Raíz Didática',
     tag: 'HTML · CSS · PHP',
     description: 'E-commerce com carrinho, filtros e integração com APIs de pagamento.',
-    href: 'https://raizdidatica.com.br',
-    kind: 'site',
+    links: [{ kind: 'site', href: 'https://raizdidatica.com.br' }],
   },
 ]
 
+export const stats: Stat[] = [
+  { value: '7', suffix: '+', label: 'Anos de experiência' },
+  { value: String([featuredProject, ...projects].length), label: 'Projetos' },
+  { value: String(skillGroups.flatMap(({ items }) => items).length), label: 'Tecnologias' },
+  { value: '3', label: 'Idiomas' },
+]
+
 export const contactMessage: string =
-  'Estou aberto a oportunidades em desenvolvimento web e dados. Se quiser conversar sobre um projeto, uma vaga ou só trocar uma ideia, me chame por qualquer um dos canais abaixo.'
+  'Estou aberto a oportunidades como desenvolvedor full stack. Se quiser conversar sobre um projeto, uma vaga ou só trocar uma ideia, me chame por qualquer um dos canais abaixo.'
 
 export const contactInfo: ContactInfo = {
   whatsappUrl: 'https://wa.me/5548988473924',
