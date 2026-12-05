@@ -18,7 +18,7 @@ export default function Contact(): ReactElement {
   return (
     <section
       id={SECTION_IDS.contact}
-      className={`relative z-40 -mt-[6vw] text-white transition-colors duration-1000 motion-reduce:transition-none day:text-ink ${SLANTED_TOP_CLIP_PATH}`}
+      className={`relative z-40 -mt-[6vw] overflow-hidden text-white transition-colors duration-1000 motion-reduce:transition-none day:text-ink ${SLANTED_TOP_CLIP_PATH}`}
     >
       <SkyLayers nightClassName={NIGHT_SKY_CLASSES} dayClassName={DAY_SKY_CLASSES} cloudSeed={CLOUD_SEED} />
 
