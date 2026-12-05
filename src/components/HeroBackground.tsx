@@ -2,8 +2,8 @@ import type { ReactElement } from 'react'
 import type { ForestConfig } from '../utils/forestPath'
 import { getParallaxOffset } from '../utils/parallax'
 import CelestialBody from './CelestialBody'
-import Clouds from './Clouds'
 import Forest from './Forest'
+import SkyLayers from './SkyLayers'
 
 interface HeroBackgroundProps {
   scrollY: number
@@ -19,8 +19,10 @@ interface ForestLayer {
 
 const CELESTIAL_SPEED_DIVISOR = 4
 const CLOUDS_SPEED_DIVISOR = 6
+const CLOUD_SEED = 2024
 
-const THEME_FADE_CLASSES = 'transition-opacity duration-1000 motion-reduce:transition-none'
+const NIGHT_SKY_CLASSES = 'bg-linear-to-b from-night to-dusk to-[88%]'
+const DAY_SKY_CLASSES = 'bg-linear-to-b from-sky-day to-horizon-day to-[85%]'
 const FOREST_COLOR_CLASSES = 'transition-colors duration-1000 motion-reduce:transition-none'
 
 const MOON_CLASSES = 'bg-moon shadow-[0_0_80px_20px_rgba(240,192,96,.25)]'
@@ -51,20 +53,15 @@ export default function HeroBackground({ scrollY }: HeroBackgroundProps): ReactE
 
   return (
     <>
-      <div className="absolute inset-0 bg-linear-to-b from-night to-dusk to-[88%]" />
-      <div
-        className={`absolute inset-0 bg-linear-to-b from-sky-day to-horizon-day to-[85%] opacity-0 day:opacity-100 ${THEME_FADE_CLASSES}`}
-      />
-      <div className={`absolute inset-0 day:opacity-0 ${THEME_FADE_CLASSES}`}>
-        <div className="bg-stars animate-fade absolute inset-0" />
-      </div>
-
-      <CelestialBody translateY={celestialOffset} bodyClassName={MOON_CLASSES} visibilityClassName={MOON_VISIBILITY_CLASSES} />
-      <CelestialBody translateY={celestialOffset} bodyClassName={SUN_CLASSES} visibilityClassName={SUN_VISIBILITY_CLASSES} />
-      <Clouds
-        translateY={getParallaxOffset(scrollY, CLOUDS_SPEED_DIVISOR)}
-        className={`opacity-0 day:opacity-100 ${THEME_FADE_CLASSES}`}
-      />
+      <SkyLayers
+        nightClassName={NIGHT_SKY_CLASSES}
+        dayClassName={DAY_SKY_CLASSES}
+        cloudSeed={CLOUD_SEED}
+        cloudsTranslateY={getParallaxOffset(scrollY, CLOUDS_SPEED_DIVISOR)}
+      >
+        <CelestialBody translateY={celestialOffset} bodyClassName={MOON_CLASSES} visibilityClassName={MOON_VISIBILITY_CLASSES} />
+        <CelestialBody translateY={celestialOffset} bodyClassName={SUN_CLASSES} visibilityClassName={SUN_VISIBILITY_CLASSES} />
+      </SkyLayers>
 
       {FOREST_LAYERS.map(({ id, config, fillClassName, heightClassName, speedDivisor }) => (
         <Forest

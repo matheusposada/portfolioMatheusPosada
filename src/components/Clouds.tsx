@@ -1,12 +1,13 @@
-import type { CSSProperties, ReactElement } from 'react'
+import { useMemo, type CSSProperties, type ReactElement } from 'react'
 import { buildCloudField, CLOUD_VIEW_BOX, type CloudShape } from '../utils/cloudField'
 
 interface CloudsProps {
-  translateY: number
+  seed: number
+  translateY?: number
   className?: string
 }
 
-const CLOUD_FIELD: CloudShape[] = buildCloudField({ count: 6, seed: 2024 })
+const CLOUD_COUNT = 6
 
 function getCloudStyle(cloud: CloudShape): CSSProperties {
   return {
@@ -19,14 +20,16 @@ function getCloudStyle(cloud: CloudShape): CSSProperties {
   }
 }
 
-export default function Clouds({ translateY, className = '' }: CloudsProps): ReactElement {
+export default function Clouds({ seed, translateY = 0, className = '' }: CloudsProps): ReactElement {
+  const clouds = useMemo(() => buildCloudField({ count: CLOUD_COUNT, seed }), [seed])
+
   return (
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 will-change-transform ${className}`}
       style={{ transform: `translateY(${translateY}px)` }}
     >
-      {CLOUD_FIELD.map((cloud) => (
+      {clouds.map((cloud) => (
         <svg
           key={cloud.path}
           viewBox={CLOUD_VIEW_BOX}
