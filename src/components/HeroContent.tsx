@@ -28,7 +28,7 @@ export default function HeroContent(): ReactElement {
         <ButtonLink href={`#${SECTION_IDS.projects}`} variant="sky">
           meus projetos
         </ButtonLink>
-        <ButtonLink href={contactInfo.resumePath} variant="solid" isDownload>
+        <ButtonLink href={contactInfo.resumePath} variant="skySolid" isDownload>
           <BsDownload /> currículo
         </ButtonLink>
       </div>

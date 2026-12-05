@@ -16,7 +16,7 @@ export default function SocialLinks({ className = '', linkClassName = '' }: Soci
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className={`transition hover:-translate-y-1 hover:text-gold ${linkClassName}`}
+          className={`transition hover:-translate-y-1 hover:text-gold day:hover:text-gold-day ${linkClassName}`}
         >
           <Icon />
         </a>

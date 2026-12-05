@@ -13,7 +13,7 @@ export default function ThemeToggle(): ReactElement {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className="cursor-pointer text-xl text-white transition hover:rotate-12 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:hover:rotate-0"
+      className="cursor-pointer text-xl text-white transition hover:rotate-12 hover:text-gold day:text-ink day:hover:text-gold-day focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold motion-reduce:hover:rotate-0"
     >
       {isDay ? <BsMoonStarsFill /> : <BsSunFill />}
     </button>

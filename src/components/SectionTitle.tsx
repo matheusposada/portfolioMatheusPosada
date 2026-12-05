@@ -7,7 +7,7 @@ interface SectionTitleProps {
 }
 
 export default function SectionTitle({ label, title, isOnDark = false }: SectionTitleProps): ReactElement {
-  const labelColor = isOnDark ? 'text-gold' : 'text-gold-ink'
+  const labelColor = isOnDark ? 'text-gold day:text-gold-day' : 'text-gold-ink'
 
   return (
     <header className="text-center">

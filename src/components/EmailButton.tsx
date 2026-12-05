@@ -31,16 +31,16 @@ export default function EmailButton({ email }: EmailButtonProps): ReactElement {
         aria-expanded={isEmailVisible}
         aria-controls={emailElementId}
         onClick={handleClick}
-        className={`${BUTTON_BASE_CLASSES} ${BUTTON_VARIANT_CLASSES.solid} cursor-pointer`}
+        className={`${BUTTON_BASE_CLASSES} ${BUTTON_VARIANT_CLASSES.skySolid} cursor-pointer`}
       >
         <BsEnvelope /> {isEmailVisible ? 'ocultar e-mail' : 'mostrar e-mail'}
       </button>
       <p id={emailElementId} hidden={!isEmailVisible} className="text-lg">
-        <a href={`mailto:${email}`} className="border-b border-gold/50 transition hover:text-gold">
+        <a href={`mailto:${email}`} className="border-b border-gold/50 transition hover:text-gold day:border-gold-day/50 day:hover:text-gold-day">
           {email}
         </a>
       </p>
-      <p aria-live="polite" className="h-5 text-sm text-gold">
+      <p aria-live="polite" className="h-5 text-sm text-gold day:text-gold-day">
         {isCopiedNoticeVisible ? 'E-mail copiado para a área de transferência!' : ''}
       </p>
     </div>
