@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react'
 import { MENU_ELEMENT_ID } from '../constants/elementIds'
 import HamburgerButton from './HamburgerButton'
+import ThemeToggle from './ThemeToggle'
 
 interface NavbarProps {
   isMenuOpen: boolean
@@ -16,7 +17,10 @@ export default function Navbar({ isMenuOpen, isSolid, onMenuToggle }: NavbarProp
       <span className="text-[17px] text-white">
         matheus<strong className="text-gold">posada</strong>
       </span>
-      <HamburgerButton isOpen={isMenuOpen} controlsId={MENU_ELEMENT_ID} onClick={onMenuToggle} />
+      <div className="flex items-center gap-6">
+        <ThemeToggle />
+        <HamburgerButton isOpen={isMenuOpen} controlsId={MENU_ELEMENT_ID} onClick={onMenuToggle} />
+      </div>
     </div>
   )
 }
