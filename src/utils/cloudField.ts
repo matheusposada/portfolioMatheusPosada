@@ -20,13 +20,14 @@ const VIEWBOX_HEIGHT = 80
 export const CLOUD_VIEW_BOX = `0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`
 
 const BASE_Y = 62
-const BASE_RADIUS_Y = 14
+const BASE_RADIUS_Y = 13
 const EDGE_X = 45
-const MIN_PUFFS = 3
-const PUFF_COUNT_VARIATION = 3
-const MIN_PUFF_RADIUS = 16
-const PUFF_RADIUS_VARIATION = 14
-const PUFF_LIFT_FACTOR = 0.5
+const MIN_PUFFS = 4
+const PUFF_COUNT_VARIATION = 2
+const MIN_PUFF_RADIUS = 14
+const PUFF_RADIUS_VARIATION = 12
+const PUFF_LIFT_FACTOR = 0.4
+const PUFF_FLATTEN_FACTOR = 0.85
 
 const HORIZONTAL_JITTER = 0.6
 const MIN_TOP_PERCENT = 4
@@ -49,8 +50,9 @@ function buildCloudPath(random: () => number): string {
   const base = buildEllipseSegment(VIEWBOX_WIDTH / 2, BASE_Y, baseRadiusX, BASE_RADIUS_Y)
 
   const puffs = Array.from({ length: puffCount }, (_, index): string => {
-    const radius = MIN_PUFF_RADIUS + random() * PUFF_RADIUS_VARIATION
-    return buildEllipseSegment(EDGE_X + index * puffSpacing, BASE_Y - radius * PUFF_LIFT_FACTOR, radius, radius)
+    const radiusX = MIN_PUFF_RADIUS + random() * PUFF_RADIUS_VARIATION
+    const radiusY = radiusX * PUFF_FLATTEN_FACTOR
+    return buildEllipseSegment(EDGE_X + index * puffSpacing, BASE_Y - radiusY * PUFF_LIFT_FACTOR, radiusX, radiusY)
   })
 
   return base + puffs.join('')
