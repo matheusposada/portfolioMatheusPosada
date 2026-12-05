@@ -8,8 +8,8 @@
   /* Um tom acima de night para a floresta do fundo se separar do céu */
   --color-forest-far: #181b3d;
   --color-gold: #f0c060;
-  /* Versão escura do dourado: gold sobre paper não tem contraste para texto */
-  --color-gold-ink: #b8860b;
+  /* Dourado para fundo claro: passa 4,5:1 em paper, #efeee8 e branco (o anterior, #b8860b, dava 3,1:1) */
+  --color-gold-ink: #8a6300;
   --color-paper: #fafaf7;
   --color-ink: #1c2030;
   --color-muted: #5c6275;
@@ -56,7 +56,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  @apply motion-safe:scroll-smooth;
 }
 body {
   @apply overflow-x-hidden bg-night font-sans text-ink day:bg-forest-near-day;

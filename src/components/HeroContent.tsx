@@ -5,6 +5,7 @@ import ButtonLink from './ButtonLink'
 import { SECTION_IDS } from '../constants/sectionIds'
 
 const PROFILE_PHOTO_SRC = '/imagens/matheus.webp'
+const PROFILE_PHOTO_SIZE_PX = 120
 
 export default function HeroContent(): ReactElement {
   return (
@@ -12,6 +13,8 @@ export default function HeroContent(): ReactElement {
       <img
         src={PROFILE_PHOTO_SRC}
         alt="Foto de Matheus Posada"
+        width={PROFILE_PHOTO_SIZE_PX}
+        height={PROFILE_PHOTO_SIZE_PX}
         className="mx-auto mb-5 h-30 w-30 rounded-full border-2 border-gold object-cover shadow-[0_0_40px_rgba(240,192,96,.3)]"
       />
       <h1 className="font-display text-[clamp(40px,7vw,76px)] leading-[1.1] font-medium italic">
