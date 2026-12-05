@@ -1,7 +1,8 @@
-import { SECTION_IDS } from '../constants/sectionIds'
+import type { IconType } from 'react-icons'
+import { SECTION_IDS, type SectionId } from '../constants/sectionIds'
 
 export interface NavItem {
-  id: string
+  id: SectionId
   label: string
 }
 
@@ -33,6 +34,12 @@ export interface FeaturedProject {
   description: string
   demoUrl: string
   repositoryUrl: string
+}
+
+export interface SocialLink {
+  label: string
+  href: string
+  Icon: IconType
 }
 
 export interface ContactInfo {

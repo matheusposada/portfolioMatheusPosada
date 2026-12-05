@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-night: #0b0f1f;     /* céu da noite */
-  --color-dusk: #261b4d;      /* horizonte roxo */
-  --color-forest-far: #181b3d; /* pinheiros ao fundo, um tom acima do céu */
-  --color-gold: #f0c060;      /* lua e destaques */
-  --color-gold-ink: #b8860b;  /* dourado escuro, legível sobre fundo claro */
-  --color-paper: #fafaf7;     /* seções claras */
-  --color-ink: #1c2030;       /* texto principal */
-  --color-muted: #5c6275;     /* texto secundário */
+  --color-night: #0b0f1f;
+  --color-dusk: #261b4d;
+  /* Um tom acima de night para a floresta do fundo se separar do céu */
+  --color-forest-far: #181b3d;
+  --color-gold: #f0c060;
+  /* Versão escura do dourado: gold sobre paper não tem contraste para texto */
+  --color-gold-ink: #b8860b;
+  --color-paper: #fafaf7;
+  --color-ink: #1c2030;
+  --color-muted: #5c6275;
 
   --font-sans: "Inter", sans-serif;
   --font-display: "Playfair Display", serif;
