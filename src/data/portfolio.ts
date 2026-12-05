@@ -1,4 +1,5 @@
 import type { IconType } from 'react-icons'
+import { FaFutbol } from 'react-icons/fa'
 import { SECTION_IDS, type SectionId } from '../constants/sectionIds'
 
 export interface NavItem {
@@ -33,7 +34,7 @@ export interface Project {
 }
 
 export interface FeaturedProject extends Project {
-  icon: string
+  Icon: IconType
 }
 
 export interface SocialLink {
@@ -76,7 +77,7 @@ export const skillGroups: SkillGroup[] = [
 
 export const featuredProject: FeaturedProject = {
   title: 'Que Time É Esse?',
-  icon: '⚽',
+  Icon: FaFutbol,
   tag: 'React · TypeScript · Tailwind CSS · React Router',
   description:
     'Jogo web de adivinhação de times de futebol: dicas reveladas aos poucos, pontuação, vidas e histórico de partidas, com dados da API TheSportsDB.',

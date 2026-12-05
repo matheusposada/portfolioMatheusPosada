@@ -16,7 +16,7 @@ function getLinkVariant(linkIndex: number): ButtonVariant {
 }
 
 export default function FeaturedProjectCard({ project }: FeaturedProjectCardProps): ReactElement {
-  const { title, icon, tag, description, links } = project
+  const { title, Icon: ProjectIcon, tag, description, links } = project
 
   return (
     <article
@@ -24,9 +24,9 @@ export default function FeaturedProjectCard({ project }: FeaturedProjectCardProp
     >
       <div
         aria-hidden="true"
-        className="mx-auto grid size-36 place-items-center rounded-full text-6xl shadow-[0_0_60px_rgba(240,192,96,.35)] bg-moon md:size-44"
+        className="mx-auto grid size-36 place-items-center rounded-full text-7xl text-night shadow-[0_0_60px_rgba(240,192,96,.35)] bg-moon md:size-44 md:text-8xl"
       >
-        {icon}
+        <ProjectIcon />
       </div>
 
       <div>
