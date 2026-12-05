@@ -1,7 +1,8 @@
+import { REDUCED_MOTION_QUERY } from '../constants/mediaQueries'
 import type { SectionId } from '../constants/sectionIds'
 
 function getPreferredScrollBehavior(): ScrollBehavior {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches ? 'auto' : 'smooth'
 }
 
 export function scrollToSection(sectionId: SectionId): void {
