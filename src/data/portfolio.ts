@@ -164,5 +164,5 @@ export const contactInfo: ContactInfo = {
   linkedinUrl: 'https://www.linkedin.com/in/matheusposada',
   githubUrl: 'https://github.com/matheusposada',
   email: 'matheusposada@gmail.com',
-  resumePath: '/CurriculoMatheusPosada.pdf',
+  resumePath: '/docs/curriculo-matheus-posada.pdf',
 }
