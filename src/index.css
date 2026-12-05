@@ -24,7 +24,7 @@
   /* Dourado do dia: gold-ink some sobre o azul (1,2:1); este mantém 4,5:1 no meio do céu */
   --color-gold-day: #7a4a00;
 
-  --font-sans: 'Inter', sans-serif;
+  --font-sans: 'Inter Variable', sans-serif;
   --font-display: 'Playfair Display', serif;
 
   --animate-rise: rise 1.2s 0.5s both;
