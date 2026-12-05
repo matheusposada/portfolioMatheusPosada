@@ -116,6 +116,9 @@ export const projects: Project[] = [
   },
 ]
 
+export const contactMessage: string =
+  'Estou aberto a oportunidades em desenvolvimento web e dados. Se quiser conversar sobre um projeto, uma vaga ou só trocar uma ideia, me chame por qualquer um dos canais abaixo.'
+
 export const contactInfo: ContactInfo = {
   whatsappUrl: 'https://wa.me/5548988473924',
   linkedinUrl: 'https://www.linkedin.com/in/matheusposada',
