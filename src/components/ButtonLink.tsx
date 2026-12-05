@@ -6,6 +6,7 @@ interface ButtonLinkProps {
   href: string
   variant: ButtonVariant
   isDownload?: boolean
+  isExternal?: boolean
   children: ReactNode
 }
 
@@ -16,9 +17,21 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   solid: 'border border-gold bg-gold font-bold text-night hover:bg-transparent hover:text-gold',
 }
 
-export default function ButtonLink({ href, variant, isDownload = false, children }: ButtonLinkProps): ReactElement {
+export default function ButtonLink({
+  href,
+  variant,
+  isDownload = false,
+  isExternal = false,
+  children,
+}: ButtonLinkProps): ReactElement {
   return (
-    <a href={href} download={isDownload || undefined} className={`${BASE_CLASSES} ${VARIANT_CLASSES[variant]}`}>
+    <a
+      href={href}
+      download={isDownload || undefined}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
+      className={`${BASE_CLASSES} ${VARIANT_CLASSES[variant]}`}
+    >
       {children}
     </a>
   )
