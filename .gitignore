@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Claude Code (arquivos pessoais da sua máquina)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
