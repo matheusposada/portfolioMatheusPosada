@@ -1,10 +1,11 @@
 import { useCallback, useState, type ReactElement } from 'react'
 import About from './components/About'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
 import Hero from './components/Hero'
 import Menu from './components/Menu'
 import Navbar from './components/Navbar'
-import { SECTION_IDS } from './constants/sectionIds'
-import { navItems } from './data/portfolio'
+import Projects from './components/Projects'
 import { useScrollY } from './hooks/useScrollY'
 
 const NAVBAR_SOLID_OFFSET_PX = 120
@@ -17,9 +18,6 @@ export default function App(): ReactElement {
   const toggleMenu = useCallback((): void => setIsMenuOpen((isOpen) => !isOpen), [])
 
   const isNavbarSolid = scrollY > window.innerHeight - NAVBAR_SOLID_OFFSET_PX
-  const pendingSections = navItems.filter(
-    ({ id }) => id !== SECTION_IDS.home && id !== SECTION_IDS.about,
-  )
 
   return (
     <>
@@ -28,12 +26,10 @@ export default function App(): ReactElement {
       <Hero scrollY={scrollY} />
       <main>
         <About />
-        {pendingSections.map(({ id, label }) => (
-          <section key={id} id={id} className="grid h-screen place-items-center bg-paper text-ink odd:bg-night odd:text-white">
-            {label}
-          </section>
-        ))}
+        <Projects />
+        <Contact />
       </main>
+      <Footer />
     </>
   )
 }

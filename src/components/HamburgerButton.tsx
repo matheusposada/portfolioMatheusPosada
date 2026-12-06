@@ -7,7 +7,7 @@ interface HamburgerButtonProps {
 }
 
 const BAR_CLASSES =
-  'absolute left-0 h-[3px] w-[30px] bg-white transition duration-[450ms] ease-[cubic-bezier(.77,0,.18,1)] group-hover:bg-gold'
+  'absolute left-0 h-[3px] w-[30px] bg-white transition duration-[450ms] ease-[cubic-bezier(.77,0,.18,1)] group-hover:bg-gold day:bg-ink day:group-hover:bg-gold-day'
 
 export default function HamburgerButton({ isOpen, controlsId, onClick }: HamburgerButtonProps): ReactElement {
   return (

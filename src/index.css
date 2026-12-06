@@ -1,38 +1,80 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@custom-variant day (&:where([data-theme=day], [data-theme=day] *));
 
 @theme {
-  --color-night: #0b0f1f;     /* céu da noite */
-  --color-dusk: #261b4d;      /* horizonte roxo */
-  --color-forest-far: #181b3d; /* pinheiros ao fundo, um tom acima do céu */
-  --color-gold: #f0c060;      /* lua e destaques */
-  --color-gold-ink: #b8860b;  /* dourado escuro, legível sobre fundo claro */
-  --color-paper: #fafaf7;     /* seções claras */
-  --color-ink: #1c2030;       /* texto principal */
-  --color-muted: #5c6275;     /* texto secundário */
+  --color-night: #0b0f1f;
+  --color-dusk: #261b4d;
+  /* Um tom acima de night para a floresta do fundo se separar do céu */
+  --color-forest-far: #181b3d;
+  --color-gold: #f0c060;
+  /* Dourado para fundo claro: passa 4,5:1 em paper, #efeee8 e branco (o anterior, #b8860b, dava 3,1:1) */
+  --color-gold-ink: #8a6300;
+  --color-paper: #fafaf7;
+  --color-ink: #1c2030;
+  --color-muted: #5c6275;
 
-  --font-sans: "Inter", sans-serif;
-  --font-display: "Playfair Display", serif;
+  /* Tema dia: céu claro o bastante para o texto ink manter contraste */
+  --color-sky-day: #5aa6e0;
+  --color-horizon-day: #d6eef9;
+  /* Céu baixo (Contato, Menu): claro o bastante para gold-day em texto pequeno */
+  --color-sky-low-day: #a3d0ef;
+  --color-forest-far-day: #7fa58c;
+  --color-forest-near-day: #2f5a40;
+  /* Dourado do dia: gold-ink some sobre o azul (1,2:1); este mantém 4,5:1 no meio do céu */
+  --color-gold-day: #7a4a00;
+
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-display: 'Playfair Display', serif;
 
   --animate-rise: rise 1.2s 0.5s both;
-  --animate-moon: moon 1.6s 0.3s both;
+  --animate-celestial: celestial 1.6s 0.3s both;
   --animate-fade: fade 2s both;
-  @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
-  @keyframes moon { from { opacity: 0; margin-top: 80px; } }
-  @keyframes fade { from { opacity: 0; } }
+  --animate-drift: drift 30s ease-in-out infinite alternate;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+  @keyframes celestial {
+    from {
+      opacity: 0;
+      margin-top: 80px;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: translateX(4vw);
+    }
+  }
 }
 
-html { scroll-behavior: smooth; }
-body { @apply bg-night font-sans text-ink overflow-x-hidden; }
+html {
+  @apply motion-safe:scroll-smooth;
+}
+body {
+  @apply overflow-x-hidden bg-night font-sans text-ink day:bg-forest-near-day;
+}
 
 @utility bg-moon {
   background: radial-gradient(circle at 35% 35%, #fff4cf, var(--color-gold) 70%);
+}
+@utility bg-sun {
+  background: radial-gradient(circle at 50% 50%, #fffbe8, #ffd766 45%, #f5a524 80%);
 }
 @utility bg-stars {
   background-size: 500px 500px;
   background-image:
     radial-gradient(1px 1px at 8% 12%, #fff, transparent), radial-gradient(1.5px 1.5px at 22% 38%, #fffc, transparent),
     radial-gradient(1px 1px at 38% 14%, #fffa, transparent), radial-gradient(1px 1px at 53% 68%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 63% 48%, #fffc, transparent), radial-gradient(1px 1px at 74% 28%, #fffa, transparent),
-    radial-gradient(1px 1px at 84% 78%, #fff8, transparent), radial-gradient(1px 1px at 4% 58%, #fff, transparent),
-    radial-gradient(1.5px 1.5px at 91% 35%, #fffa, transparent), radial-gradient(1px 1px at 30% 82%, #fff8, transparent);
+    radial-gradient(1.5px 1.5px at 63% 48%, #fffc, transparent),
+    radial-gradient(1px 1px at 74% 28%, #fffa, transparent), radial-gradient(1px 1px at 84% 78%, #fff8, transparent),
+    radial-gradient(1px 1px at 4% 58%, #fff, transparent), radial-gradient(1.5px 1.5px at 91% 35%, #fffa, transparent),
+    radial-gradient(1px 1px at 30% 82%, #fff8, transparent);
 }
