@@ -31,6 +31,7 @@ export interface Project {
   tag: string
   description: string
   links: ProjectLink[]
+  note?: string
 }
 
 export interface FeaturedProject extends Project {
@@ -81,7 +82,7 @@ export const featuredProject: FeaturedProject = {
   tag: 'React · TypeScript · Tailwind CSS · React Router',
   description:
     'Jogo web de adivinhação de times de futebol: dicas reveladas aos poucos, pontuação, vidas e histórico de partidas, com dados da API TheSportsDB.',
-  links: [],
+  links: [{ kind: 'play', href: 'https://que-time-e-esse.vercel.app/' }],
 }
 
 export const projects: Project[] = [
@@ -90,13 +91,20 @@ export const projects: Project[] = [
     tag: 'Java · Spring Boot',
     description:
       'Aplicação web que recomenda um filme aleatório da categoria escolhida, usando uma API REST própria em Spring Boot integrada à API do TMDB.',
-    links: [{ kind: 'github', href: 'https://github.com/matheusposada/EscolhaMeuFilme-Web' }],
+    links: [
+      { kind: 'site', href: 'https://escolha-meu-filme.onrender.com/' },
+      { kind: 'github', href: 'https://github.com/matheusposada/EscolhaMeuFilme-Web' },
+    ],
+    note: 'Hospedado em plano gratuito: a primeira visita pode levar até um minuto para abrir.',
   },
   {
     title: 'Automação de Conferências Financeiras',
     tag: 'JavaScript · SheetJS',
     description: 'Conciliação financeira automática entre pedidos, vendas e extratos bancários, direto no navegador.',
-    links: [{ kind: 'github', href: 'https://github.com/matheusposada/automacao-conferencias-financeiras' }],
+    links: [
+      { kind: 'site', href: 'https://automacao-conferencias-financeiras.vercel.app/' },
+      { kind: 'github', href: 'https://github.com/matheusposada/automacao-conferencias-financeiras' },
+    ],
   },
   {
     title: 'Seu Vizin: Banco de Dados',
@@ -129,7 +137,10 @@ export const projects: Project[] = [
     title: 'Jogo da Memória',
     tag: 'JavaScript',
     description: 'Jogo da memória com temática do Corinthians, em JavaScript puro.',
-    links: [{ kind: 'play', href: '/memoria.html' }],
+    links: [
+      { kind: 'play', href: 'https://jogo-da-memoria-sigma-one.vercel.app/' },
+      { kind: 'github', href: 'https://github.com/matheusposada/jogo-da-memoria' },
+    ],
   },
   {
     title: 'Batalha Naval',

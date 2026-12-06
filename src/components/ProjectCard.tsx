@@ -9,7 +9,7 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project }: ProjectCardProps): ReactElement {
-  const { title, tag, description, links } = project
+  const { title, tag, description, links, note } = project
 
   return (
     <Card className="flex h-full flex-col">
@@ -18,6 +18,7 @@ export default function ProjectCard({ project }: ProjectCardProps): ReactElement
       </div>
       <h3 className="mt-4 font-display text-2xl italic">{title}</h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{description}</p>
+      {note && <p className="mt-3 text-xs text-muted italic">{note}</p>}
       <div className="mt-6 flex justify-end gap-4">
         {links.map(({ kind, href }) => {
           const { Icon, label } = LINK_KIND_ICONS[kind]

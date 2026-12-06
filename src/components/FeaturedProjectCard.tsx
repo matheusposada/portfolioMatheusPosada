@@ -16,7 +16,7 @@ function getLinkVariant(linkIndex: number): ButtonVariant {
 }
 
 export default function FeaturedProjectCard({ project }: FeaturedProjectCardProps): ReactElement {
-  const { title, Icon: ProjectIcon, tag, description, links } = project
+  const { title, Icon: ProjectIcon, tag, description, links, note } = project
 
   return (
     <article
@@ -33,6 +33,7 @@ export default function FeaturedProjectCard({ project }: FeaturedProjectCardProp
         <p className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">{tag}</p>
         <h3 className="mt-2 font-display text-3xl italic">{title}</h3>
         <p className="mt-4 text-[15px] leading-relaxed text-white/75">{description}</p>
+        {note && <p className="mt-3 text-xs text-white/60 italic">{note}</p>}
         {links.length > 0 && (
           <div className="mt-7 flex flex-wrap gap-3">
             {links.map(({ kind, href }, index) => {
