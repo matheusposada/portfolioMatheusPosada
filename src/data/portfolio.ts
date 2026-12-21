@@ -1,5 +1,5 @@
 import type { IconType } from 'react-icons'
-import { FaFutbol } from 'react-icons/fa'
+import { FaClapperboard } from 'react-icons/fa6'
 import { SECTION_IDS, type SectionId } from '../constants/sectionIds'
 
 export interface NavItem {
@@ -77,25 +77,24 @@ export const skillGroups: SkillGroup[] = [
 ]
 
 export const featuredProject: FeaturedProject = {
-  title: 'Que Time É Esse?',
-  Icon: FaFutbol,
-  tag: 'React · TypeScript · Tailwind CSS · React Router',
+  title: 'Escolha Meu Filme',
+  Icon: FaClapperboard,
+  tag: 'Java · Spring Boot · React · TypeScript',
   description:
-    'Jogo web de adivinhação de times de futebol: dicas reveladas aos poucos, pontuação, vidas e histórico de partidas, com dados da API TheSportsDB.',
-  links: [{ kind: 'play', href: 'https://que-time-e-esse.vercel.app/' }],
+    'Aplicação full stack que sorteia um filme do gênero escolhido: API REST própria em Spring Boot integrada ao TMDB e interface em React com Tailwind CSS. Filtra pelos streamings que você assina, mostra elenco e onde assistir e não repete filmes já sorteados.',
+  links: [
+    { kind: 'site', href: 'https://escolha-meu-filme.onrender.com/' },
+    { kind: 'github', href: 'https://github.com/matheusposada/EscolhaMeuFilme-Web' },
+  ],
 }
 
 export const projects: Project[] = [
   {
-    title: 'Escolha Meu Filme',
-    tag: 'Java · Spring Boot',
+    title: 'Que Time É Esse?',
+    tag: 'React · TypeScript · Tailwind CSS',
     description:
-      'Aplicação web que recomenda um filme aleatório da categoria escolhida, usando uma API REST própria em Spring Boot integrada à API do TMDB.',
-    links: [
-      { kind: 'site', href: 'https://escolha-meu-filme.onrender.com/' },
-      { kind: 'github', href: 'https://github.com/matheusposada/EscolhaMeuFilme-Web' },
-    ],
-    note: 'Hospedado em plano gratuito: a primeira visita pode levar até um minuto para abrir.',
+      'Jogo web de adivinhação de times de futebol: dicas reveladas aos poucos, pontuação, vidas e histórico de partidas, com dados da API TheSportsDB.',
+    links: [{ kind: 'play', href: 'https://que-time-e-esse.vercel.app/' }],
   },
   {
     title: 'Automação de Conferências Financeiras',
